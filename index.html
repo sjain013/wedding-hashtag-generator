@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Hashtag Generator 💍</title>
+  <meta name="description" content="Create the perfect wedding hashtag in seconds — celebrity-style name mashups, multilingual blends, wordplay puns, and more. Free, instant, no signup.">
+  <meta property="og:title" content="Wedding Hashtag Generator 💍">
+  <meta property="og:description" content="Celebrity-style mashups, multilingual love words, puns & more — find your perfect wedding hashtag instantly.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#5c3018">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #fdf8f5;
+      --card:         #ffffff;
+      --primary:      #b8896a;
+      --primary-dark: #9a6e52;
+      --accent:       #f5e6d8;
+      --text:         #3a2418;
+      --text-light:   #7a5c4a;
+      --border:       #e4cfc0;
+      --success:      #4a9470;
+      --heart:        #d95f5f;
+      --radius:       14px;
+      --shadow:       0 4px 24px rgba(58,36,24,0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(150deg, #2e1a0e 0%, #5c3018 60%, #8b4f28 100%);
+      color: white; text-align: center;
+      padding: 64px 24px 56px;
+      position: relative; overflow: hidden;
+    }
+    header::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(184,137,106,0.18) 0%, transparent 65%),
+                  radial-gradient(ellipse at 75% 30%, rgba(184,137,106,0.12) 0%, transparent 55%);
+    }
+    .header-deco {
+      position: absolute; font-size: 72px; opacity: 0.10;
+      top: 50%; transform: translateY(-50%); line-height: 1;
+    }
+    .header-deco-left  { left: 32px; }
+    .header-deco-right { right: 32px; }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      font-weight: 700; letter-spacing: -0.01em;
+      position: relative; margin-bottom: 14px;
+    }
+    header p { font-size: 1.05rem; opacity: 0.75; font-weight: 300; letter-spacing: 0.06em; position: relative; }
+
+    /* ── Layout ── */
+    .container { max-width: 840px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 40px; margin-top: 36px;
+    }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.65rem; margin-bottom: 6px; }
+    .card-subtitle { color: var(--text-light); font-size: 0.93rem; margin-bottom: 36px; line-height: 1.5; }
+
+    /* ── Partner grid ── */
+    .partners-row {
+      display: grid; grid-template-columns: 1fr 56px 1fr;
+      gap: 16px; align-items: start; margin-bottom: 32px;
+    }
+    .and-badge {
+      display: flex; align-items: center; justify-content: center;
+      height: 46px; margin-top: 28px;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; color: var(--primary);
+    }
+    .partner-block-label {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--text-light); margin-bottom: 14px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ── Form fields ── */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    label {
+      font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light);
+    }
+    label .opt { font-weight: 300; font-style: italic; text-transform: none; letter-spacing: 0; opacity: 0.8; }
+
+    input[type="text"], input[type="number"], textarea {
+      border: 2px solid var(--border); border-radius: 9px;
+      padding: 11px 14px; font-size: 0.98rem;
+      font-family: 'Lato', sans-serif; color: var(--text);
+      background: var(--bg); width: 100%;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184,137,106,0.22); background: #fff;
+    }
+    input::placeholder, textarea::placeholder { color: #bba898; }
+    textarea { resize: vertical; min-height: 96px; line-height: 1.55; }
+
+    hr.sep { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    .section-tag {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--text-light); margin-bottom: 10px;
+    }
+    .section-hint { font-size: 0.85rem; color: var(--text-light); margin-bottom: 12px; line-height: 1.5; }
+    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+    /* ── Toggle chips (culture + vibe) ── */
+    .toggle-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toggle-btn {
+      padding: 7px 14px;
+      border: 2px solid var(--border); border-radius: 100px;
+      background: var(--bg); color: var(--text-light);
+      font-family: 'Lato', sans-serif; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; transition: all 0.16s; user-select: none;
+    }
+    .toggle-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .toggle-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+    /* ── Generate button ── */
+    .btn-generate {
+      width: 100%; margin-top: 28px; padding: 15px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white; border: none; border-radius: 10px;
+      font-size: 1.05rem; font-family: 'Lato', sans-serif;
+      font-weight: 700; letter-spacing: 0.06em; cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 4px 16px rgba(154,110,82,0.38);
+    }
+    .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(154,110,82,0.48); }
+    .btn-generate:active { transform: translateY(0); }
+
+    /* ── Error ── */
+    .error-msg {
+      margin-top: 12px; padding: 10px 14px;
+      background: #fff0f0; border: 1px solid #f0b8b8;
+      border-radius: 8px; color: #b84040; font-size: 0.9rem; display: none;
+    }
+
+    /* ── Results ── */
+    #resultsCard { display: none; }
+    .results-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; flex-wrap: wrap; gap: 12px;
+    }
+    .results-header h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; }
+    .results-meta { font-size: 0.85rem; color: var(--text-light); margin-bottom: 24px; }
+
+    .btn-copy-all {
+      padding: 9px 20px; background: transparent;
+      border: 2px solid var(--primary); border-radius: 8px; color: var(--primary);
+      font-family: 'Lato', sans-serif; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: background 0.18s, color 0.18s; letter-spacing: 0.04em;
+    }
+    .btn-copy-all:hover { background: var(--primary); color: white; }
+
+    /* ── Shortlist / Favorites tray ── */
+    .shortlist-section {
+      background: linear-gradient(135deg, #fff8f2 0%, #fef0e5 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 20px 24px; margin-bottom: 28px;
+    }
+    .shortlist-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+    }
+    .shortlist-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-style: italic; color: var(--heart);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .shortlist-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--heart); color: white;
+      font-family: 'Lato', sans-serif; font-size: 0.72rem; font-weight: 700;
+      border-radius: 100px; padding: 1px 7px; font-style: normal; margin-left: 4px;
+    }
+    .shortlist-actions { display: flex; gap: 8px; }
+    .btn-sm {
+      padding: 6px 14px; border-radius: 8px;
+      font-family: 'Lato', sans-serif; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all 0.16s;
+    }
+    .btn-sm-primary { background: var(--heart); color: white; border: 2px solid var(--heart); }
+    .btn-sm-primary:hover { background: #c44; border-color: #c44; }
+    .btn-sm-ghost { background: transparent; color: var(--text-light); border: 2px solid var(--border); }
+    .btn-sm-ghost:hover { border-color: var(--text-light); color: var(--text); }
+
+    /* ── Categories ── */
+    .category { margin-bottom: 30px; }
+    .category-title {
+      font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic;
+      color: var(--text-light); margin-bottom: 6px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
+    }
+    .cat-icon { font-style: normal; font-size: 1.1rem; }
+    .cat-subtitle { font-size: 0.8rem; color: var(--text-light); font-style: italic; margin-bottom: 14px; }
+
+    /* ── Split-pill hashtag chips ── */
+    .hashtag-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    /* Outer wrapper = the pill */
+    .chip {
+      display: inline-flex; align-items: stretch;
+      background: var(--accent); border: 1.5px solid var(--border);
+      border-radius: 100px; overflow: hidden;
+      transition: border-color 0.16s, box-shadow 0.14s;
+    }
+    .chip:hover { border-color: var(--primary); }
+
+    /* Left: heart toggle */
+    .chip-fav {
+      border: none; border-right: 1px solid var(--border);
+      background: transparent; padding: 0 8px 0 11px;
+      font-size: 0.8rem; line-height: 1; cursor: pointer;
+      color: #c4a090; display: flex; align-items: center;
+      transition: color 0.16s, background 0.16s;
+    }
+    .chip-fav:hover { color: var(--heart); background: rgba(217,95,95,0.08); }
+    .chip-fav.active { color: var(--heart); }
+
+    /* Right: hashtag text + copy icon */
+    .chip-copy {
+      border: none; background: transparent;
+      padding: 7px 13px 7px 7px;
+      font-size: 0.88rem; font-weight: 700;
+      font-family: 'Lato', sans-serif; color: var(--text);
+      cursor: pointer; white-space: nowrap;
+      display: flex; align-items: center; gap: 6px;
+      transition: background 0.16s, color 0.16s;
+    }
+    .chip:hover .chip-copy { background: var(--primary); color: white; }
+    .chip.copied .chip-copy { background: var(--success); color: white; }
+    .copy-icon { font-size: 0.7rem; opacity: 0.5; }
+    .chip:hover .copy-icon, .chip.copied .copy-icon { opacity: 1; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #2e1a0e; color: white; padding: 11px 26px;
+      border-radius: 100px; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.03em;
+      transition: transform 0.28s cubic-bezier(.34,1.56,.64,1);
+      z-index: 1000; pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .card { padding: 24px 18px; }
+      .partners-row { grid-template-columns: 1fr; }
+      .and-badge { margin-top: 0; height: auto; padding: 4px 0; }
+      .row-2 { grid-template-columns: 1fr; }
+      .details-grid { grid-template-columns: 1fr; }
+      .header-deco { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="header-deco header-deco-left">💍</span>
+  <h1>Wedding Hashtag Generator</h1>
+  <p>Create the perfect hashtag for your special day</p>
+  <span class="header-deco header-deco-right">💍</span>
+</header>
+
+<div class="container">
+
+  <!-- ── Form Card ── -->
+  <div class="card">
+    <h2 class="card-title">Tell us about your wedding</h2>
+    <p class="card-subtitle">Fill in what you know — the more you share, the more creative hashtags we'll create!</p>
+
+    <form id="hashtagForm" novalidate>
+
+      <!-- Partners -->
+      <div class="partners-row">
+        <div>
+          <div class="partner-block-label">Partner One</div>
+          <div class="row-2">
+            <div class="field">
+              <label for="p1First">First Name</label>
+              <input type="text" id="p1First" placeholder="e.g. Sarah" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="p1Last">Last Name <span class="opt">(opt.)</span></label>
+              <input type="text" id="p1Last" placeholder="e.g. Johnson" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <div class="and-badge">&amp;</div>
+        <div>
+          <div class="partner-block-label">Partner Two</div>
+          <div class="row-2">
+            <div class="field">
+              <label for="p2First">First Name</label>
+              <input type="text" id="p2First" placeholder="e.g. James" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="p2Last">Last Name <span class="opt">(opt.)</span></label>
+              <input type="text" id="p2Last" placeholder="e.g. Smith" autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="sep">
+      <div class="section-tag">Details <span class="opt" style="font-style:italic;font-weight:300">— all optional</span></div>
+
+      <div class="details-grid">
+        <div class="field">
+          <label for="wYear">Wedding Year</label>
+          <input type="number" id="wYear" placeholder="e.g. 2026" min="2020" max="2060">
+        </div>
+        <div class="field">
+          <label for="wLocation">Location / Venue</label>
+          <input type="text" id="wLocation" placeholder="e.g. Santorini, The Rosewood" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:16px">
+        <label for="wTheme">Theme or Keywords</label>
+        <input type="text" id="wTheme" placeholder="e.g. rustic, beach, fairy tale, garden, vintage" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="wStory">Your Story <span class="opt">(optional)</span></label>
+        <textarea id="wStory" placeholder="Share something special — how you met, a meaningful place, a shared passion, or anything that makes your love story unique…"></textarea>
+      </div>
+
+      <hr class="sep">
+      <div class="section-tag">Cultural backgrounds <span class="opt" style="font-style:italic;font-weight:300">— select all that apply</span></div>
+      <p class="section-hint">We'll weave in love words from your heritage language to create multilingual hashtags.</p>
+      <div class="toggle-chips" id="cultChips">
+        <button type="button" class="toggle-btn" data-cult="southAsian">🪔 South Asian</button>
+        <button type="button" class="toggle-btn" data-cult="spanish">💃 Spanish / Latino</button>
+        <button type="button" class="toggle-btn" data-cult="french">🥂 French</button>
+        <button type="button" class="toggle-btn" data-cult="arabic">🌙 Arabic</button>
+        <button type="button" class="toggle-btn" data-cult="italian">🍾 Italian</button>
+        <button type="button" class="toggle-btn" data-cult="korean">🌸 Korean</button>
+        <button type="button" class="toggle-btn" data-cult="portuguese">🌊 Portuguese</button>
+      </div>
+
+      <hr class="sep">
+      <div class="section-tag">Vibe <span class="opt" style="font-style:italic;font-weight:300">— what feeling should the hashtags have?</span></div>
+      <p class="section-hint">Pick one or more moods and we'll generate a tailored set to match.</p>
+      <div class="toggle-chips" id="vibeChips">
+        <button type="button" class="toggle-btn" data-vibe="romantic">💕 Romantic</button>
+        <button type="button" class="toggle-btn" data-vibe="witty">😄 Witty</button>
+        <button type="button" class="toggle-btn" data-vibe="elegant">✨ Elegant</button>
+        <button type="button" class="toggle-btn" data-vibe="playful">🎉 Playful</button>
+        <button type="button" class="toggle-btn" data-vibe="minimalist">🌸 Minimalist</button>
+      </div>
+
+      <div class="field" style="margin-top:20px">
+        <label for="wPhrase">Catchy phrase / tagline <span class="opt">(optional)</span></label>
+        <input type="text" id="wPhrase" placeholder="e.g. Better together, From this moment, Lucky I'm in love" autocomplete="off">
+      </div>
+
+      <div class="error-msg" id="errorMsg">Please enter at least one partner's first name to generate hashtags.</div>
+      <button type="submit" class="btn-generate">✨ &nbsp;Generate Hashtags</button>
+    </form>
+  </div>
+
+  <!-- ── Results Card ── -->
+  <div class="card" id="resultsCard">
+    <div class="results-header">
+      <h2>Your Hashtags 💍</h2>
+      <button class="btn-copy-all" id="copyAllBtn">Copy All</button>
+    </div>
+    <div class="results-meta" id="resultsMeta"></div>
+
+    <!-- Favorites / Shortlist tray -->
+    <div class="shortlist-section" id="shortlistSection" style="display:none">
+      <div class="shortlist-header">
+        <div class="shortlist-title">
+          ♥ My Shortlist
+          <span class="shortlist-count" id="favCount">0</span>
+        </div>
+        <div class="shortlist-actions">
+          <button class="btn-sm btn-sm-primary" id="copyFavsBtn">Copy Shortlist</button>
+          <button class="btn-sm btn-sm-ghost" id="clearFavsBtn">Clear</button>
+        </div>
+      </div>
+      <div class="hashtag-grid" id="shortlistGrid"></div>
+    </div>
+
+    <div id="categoriesContainer"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════════════════════ */
+
+const VOWELS = new Set('aeiouAEIOU');
+
+const CULTURE_DATA = {
+  southAsian: {
+    label: 'South Asian', emoji: '🪔',
+    loveWords:    ['Pyaar', 'Ishq', 'Dil', 'Jaan', 'Mohabbat'],
+    weddingWords: ['Shaadi', 'Vivah', 'Phere', 'Mangal'],
+    celebWords:   ['Jashn', 'Khushi', 'Mubarak'],
+    phrases:      ['SaathSaath', 'JanamJanam', 'DilSeDil', 'ForeverAurAlways', 'ZindagiMeri'],
+  },
+  spanish: {
+    label: 'Spanish / Latino', emoji: '💃',
+    loveWords:    ['Amor', 'Corazon', 'Querida', 'Carina'],
+    weddingWords: ['Boda', 'Casamiento'],
+    celebWords:   ['Fiesta', 'Siempre', 'Juntos'],
+    phrases:      ['TeAmo', 'ParaSiempre', 'MiCorazon', 'AmorEterno'],
+  },
+  french: {
+    label: 'French', emoji: '🥂',
+    loveWords:    ['Amour', 'Coeur', 'Cherie'],
+    weddingWords: ['Mariage', 'Noces'],
+    celebWords:   ['Toujours', 'Ensemble', 'Joie'],
+    phrases:      ['PourToujours', 'MonAmour', 'ToujoursEnsemble', 'LAmourToujours'],
+  },
+  arabic: {
+    label: 'Arabic', emoji: '🌙',
+    loveWords:    ['Habibi', 'Albi', 'Hayati', 'Amar'],
+    weddingWords: ['Zawaj', 'Zafaf'],
+    celebWords:   ['Mabrook', 'Mubarak', 'Farh'],
+    phrases:      ['HabibiForever', 'MabrookAlways', 'AlbiAlbi', 'HayatiHabibi'],
+  },
+  italian: {
+    label: 'Italian', emoji: '🍾',
+    loveWords:    ['Amore', 'Tesoro', 'Cuore'],
+    weddingWords: ['Matrimonio', 'Nozze'],
+    celebWords:   ['Sempre', 'Insieme', 'Festa'],
+    phrases:      ['PerSempre', 'TiAmo', 'SempreInsieme', 'MioAmore'],
+  },
+  korean: {
+    label: 'Korean', emoji: '🌸',
+    loveWords:    ['Sarang', 'Yeonae'],
+    weddingWords: ['Gyeolhon', 'Honsik'],
+    celebWords:   ['Haengbok', 'Chukha'],
+    phrases:      ['SarangHae', 'HaengbokHaeyo', 'SarangForever', 'YouAndMeSarang'],
+  },
+  portuguese: {
+    label: 'Portuguese', emoji: '🌊',
+    loveWords:    ['Amor', 'Coracao'],
+    weddingWords: ['Casamento', 'Noivado'],
+    celebWords:   ['Felicidade', 'Juntos', 'Sempre'],
+    phrases:      ['ParaSempre', 'SempreJuntos', 'AmorEterno', 'TuAmor'],
+  },
+};
+
+/**
+ * Vibe-specific hashtag flavours.
+ * Each vibe generates a thematically distinct set of tags.
+ */
+const VIBE_DATA = {
+  romantic: {
+    label: 'Romantic', emoji: '💕',
+    gen(n1, n2, l1, l2, yr) {
+      const ln = l1 || l2;
+      const both = n1 && n2;
+      const tags = [
+        'WrittenInTheStars', 'TwoHeartsOneStory', 'OurForeverStartsNow',
+        'LoveFoundHome', 'SoulsFoundSouls', 'TheRestIsHistory', 'LoveLikeThis',
+      ].map(t => `#${t}`);
+      if (n1) tags.push(`#${n1}IsMyForever`);
+      if (n2) tags.push(`#${n2}IsMyForever`);
+      if (both) {
+        tags.push(`#${n1}Found${n2}`, `#${n2}IsAllINeed`);
+        if (ln) tags.push(`#The${ln}LoveStory`, `#${ln}Forever`);
+        if (yr) tags.push(`#LoveOf${yr}`, `#ForeverStarted${yr}`);
+      }
+      return tags;
+    },
+  },
+  witty: {
+    label: 'Witty', emoji: '😄',
+    gen(n1, n2, l1, l2, yr) {
+      const ln = l1 || l2;
+      const both = n1 && n2;
+      const tags = [
+        '#TeamNotSingleAnymore', '#WeddingOfTheDecade', '#SendCongrats',
+        '#SorryNotSorry', '#BestReasonToCelebrate',
+      ];
+      if (n1) tags.push(`#${n1}OffTheMarket`);
+      if (both) {
+        tags.push(
+          `#TheyReallyDidIt`, `#WhoLetTheseTwoMarry`,
+          `#${n1}FinallyGotItRight`, `#${n2}LuckedOut`, `#${n1}GotLucky`,
+        );
+        if (ln) tags.push(`#The${ln}sHappenedYall`);
+        if (yr) tags.push(`#BestEventOf${yr}`);
+      }
+      return tags;
+    },
+  },
+  elegant: {
+    label: 'Elegant', emoji: '✨',
+    gen(n1, n2, l1, l2, yr) {
+      const ln = l1 || l2;
+      const both = n1 && n2;
+      const tags = ['#ToHaveAndToHold', '#TwoBecomeOne', '#InSicknessAndInLove', '#ForRicherForRicher'];
+      if (both) {
+        tags.push(`#${n1}${n2}`);
+        if (ln) tags.push(`#${ln}`, `#${ln}Nuptials`);
+        if (yr) tags.push(`#WeddingOf${yr}`);
+      } else if (n1 || n2) {
+        const n = n1 || n2;
+        tags.push(`#${n}`, `#${n}Wedding`);
+        if (ln) tags.push(`#${ln}`);
+      }
+      return tags;
+    },
+  },
+  playful: {
+    label: 'Playful', emoji: '🎉',
+    gen(n1, n2, l1, l2, yr) {
+      const ln = l1 || l2;
+      const both = n1 && n2;
+      const tags = [
+        '#LetThePartyBegin', '#DancingAllNight', '#CelebrationStation', '#BestNightEver',
+      ];
+      if (both) {
+        tags.push(
+          `#${n1}And${n2}TieItUp`, `#${n1}And${n2}TiedTheKnot`,
+          `#BestPartyOf${yr || 'ALifetime'}`,
+        );
+      }
+      if (ln) tags.push(`#The${ln}sAreHavingAParty`, `#PartyWithThe${ln}s`);
+      tags.push(`#WeddingPartyOfTheYear`);
+      return tags;
+    },
+  },
+  minimalist: {
+    label: 'Minimalist', emoji: '🌸',
+    gen(n1, n2, l1, l2, yr) {
+      const ln = l1 || l2;
+      const both = n1 && n2;
+      const tags = [];
+      if (both) {
+        const ini = n1[0] + n2[0];
+        tags.push(`#${n1}${n2}`, `#${n1}And${n2}`, `#${ini}Forever`);
+        if (l1 && l2 && l1 === l2) tags.push(`#${l1}`);
+        else if (ln) tags.push(`#${ln}`);
+        if (yr) { tags.push(`#${yr}`); if (ini) tags.push(`#${ini}${yr}`); }
+      } else if (n1 || n2) {
+        const n = n1 || n2;
+        tags.push(`#${n}`);
+        if (ln) tags.push(`#${ln}`);
+        if (yr) tags.push(`#${yr}`);
+      }
+      return tags;
+    },
+  },
+};
+
+/**
+ * Last-name pun dictionary (celebrity hashtag patterns).
+ * Keys: lowercase English words that appear as surnames.
+ * Values: fn(PascalCaseLastName) => hashtag string[]
+ */
+const WORD_PUNS = {
+  webb:    l => [`#IThee${l}`, `#CaughtInOur${l}`],
+  knight:  l => [`#${l}InShiningArmor`, `#MyWhite${l}`],
+  wright:  l => [`#MrAndMrs${l}`, `#The${l}Choice`],
+  knott:   l => [`#TiedThe${l}`, `#${l}ForEver`],
+  watts:   l => [`#TurnDownFor${l}`, `#${l}OfLove`],
+  hill:    l => [`#Oh${l}Yeah`, `#OverThe${l}`, `#TopOfThe${l}`],
+  wood:    l => [`#KnockOn${l}`, `#${l}WorksForUs`],
+  stone:   l => [`#${l}ColdInLove`, `#LeaveNoStoneLoved`],
+  rose:    l => [`#A${l}ByAnyOtherName`, `#Our${l}Garden`],
+  moon:    l => [`#OverThe${l}`, `#${l}AndBack`],
+  star:    l => [`#${l}CrossedLovers`, `#WishUponA${l}`],
+  gold:    l => [`#GoodAs${l}`, `#${l}enForever`],
+  sun:     l => [`#${l}shine`, `#${l}Kissed`],
+  rain:    l => [`#${l}bows`, `#${l}AndShine`],
+  snow:    l => [`#${l}edIn`, `#PureAs${l}`],
+  green:   l => [`#Ever${l}`, `#${l}WithHappiness`],
+  black:   l => [`#BackIn${l}`, `#${l}TieAffair`],
+  white:   l => [`#Pure${l}`, `#${l}Wedding`],
+  gray:    l => [`#GrayzInLove`, `#FiftyShadesOf${l}`],
+  grey:    l => [`#FiftyShadesOf${l}`],
+  day:     l => [`#Best${l}Ever`, `#${l}ByDay`],
+  night:   l => [`#Good${l}Moon`, `#${l}Owls`],
+  field:   l => [`#${l}OfDreams`, `#${l}OfLove`],
+  shore:   l => [`#LoveIs${l}`, `#${l}lineForEver`],
+  lake:    l => [`#${l}sideForever`, `#ByThe${l}`],
+  brook:   l => [`#${l}NoDelay`],
+  love:    l => [`#AllYouNeedIs${l}`, `#${l}IsLove`],
+  best:    l => [`#The${l}DayEver`, `#${l}Forever`],
+  good:    l => [`#So${l}Together`, `#${l}Times`],
+  bright:  l => [`#${l}Future`, `#${l}lyInLove`],
+  strong:  l => [`#${l}Together`, `#LoveGrows${l}`],
+  free:    l => [`#LoveSet${l}`, `#WildAnd${l}`],
+  young:   l => [`#Forever${l}`, `#${l}AndInLove`],
+  wise:    l => [`#The${l}Choice`, `#Other${l}`],
+  long:    l => [`#LongMayTheyLove`, `#SoLongSingleLife`],
+  king:    l => [`#QueenMeets${l}`, `#${l}OfMyHeart`, `#LongLiveThe${l}s`],
+  lord:    l => [`#${l}OfTheRings`, `#Our${l}`],
+  hall:    l => [`#HallMyLovin`, `#${l}OfFame`],
+  bell:    l => [`#Wedding${l}s`, `#${l}sAreRinging`],
+  banks:   l => [`#${l}ingOnLove`, `#${l}OfMyHeart`],
+  bond:    l => [`#LicensedToLove`, `#${l}ForEver`],
+  ward:    l => [`#For${l}`, `#${l}OffLoneliness`],
+  burns:   l => [`#${l}WithLove`, `#Slow${l}`],
+  cross:   l => [`#${l}edPaths`, `#${l}YourHeart`],
+  hunt:    l => [`#TheHuntIsOver`, `#${l}edByLove`],
+  cook:    l => [`#CookingUpLove`, `#${l}ingUpForever`],
+  taylor:  l => [`#${l}Made`, `#TailorMadeForEachOther`],
+  wells:   l => [`#Wishing${l}`, `#${l}OfLove`],
+  power:   l => [`#The${l}OfLove`, `#Love${l}`],
+  swift:   l => [`#${l}lyInLove`, `#TailorMadeForEachOther`],
+  ford:    l => [`#TheyCouldNotAfFORDToWait`],
+  park:    l => [`#${l}edInMyHeart`],
+  west:    l => [`#RidingOffIntoThe${l}`],
+  bridges: l => [`#Building${l}`, `#Crossing${l}Together`],
+};
+
+/* ═══════════════════════════════════════════════════════
+   SYLLABLE / PHONETIC UTILITIES
+═══════════════════════════════════════════════════════ */
+
+/**
+ * Index just after the first syllable of `name`.
+ * Handles the ambisyllabic consonant rule used by:
+ *   Bennifer (Ben + nifer from Jennifer)
+ *   Nickyanka (Nick + yanka from Priyanka)
+ *   Kimye (Kim + ye from Kanye)
+ */
+function splitAfterFirstSyllable(name) {
+  let i = 0;
+  while (i < name.length && !VOWELS.has(name[i])) i++;
+  while (i < name.length && VOWELS.has(name[i])) i++;
+  if (i < name.length - 1 && !VOWELS.has(name[i]) && !VOWELS.has(name[i + 1])) i++;
+  return i;
+}
+
+/** Leading consonant cluster, e.g. "Br" from "Brad" — Brangelina pattern. */
+function consonantPrefix(name) {
+  let i = 0;
+  while (i < name.length && !VOWELS.has(name[i])) i++;
+  return name.slice(0, i);
+}
+
+/** First syllable incl. one closing consonant — TomKat pattern ("Kat" from "Katie"). */
+function getFirstSyllable(name) {
+  let i = 0;
+  while (i < name.length && !VOWELS.has(name[i])) i++;
+  while (i < name.length && VOWELS.has(name[i])) i++;
+  if (i < name.length && !VOWELS.has(name[i])) i++;
+  return name.slice(0, i);
+}
+
+function isPronounceable(str) {
+  let run = 0;
+  for (const ch of str) {
+    if (!VOWELS.has(ch)) { if (++run >= 4) return false; } else run = 0;
+  }
+  return [...str].some(ch => VOWELS.has(ch));
+}
+
+/**
+ * Generate portmanteau candidates using four celebrity-proven strategies:
+ *   A) name1 + tail(name2)           — Nickyanka, Bennifer, Kimye
+ *   B) consonantCluster(n1) + n2     — Brangelina (only when n2 starts with vowel)
+ *   C) name1 + firstSyllable(name2)  — TomKat
+ *   D) Each strategy reversed
+ *
+ * Works correctly on romanized non-English names (Arabic, Hindi, Korean, Spanish…)
+ * since the algorithm relies only on vowel/consonant patterns.
+ */
+function betterMashups(n1, n2) {
+  if (!n1 || !n2) return [];
+  const seen = new Set();
+  const out  = [];
+  const add  = raw => {
+    const m = raw.charAt(0).toUpperCase() + raw.slice(1);
+    if (m.length >= 5 && m.length <= 16 && m !== n1 && m !== n2
+        && m !== n1 + n2 && m !== n2 + n1 && isPronounceable(m) && !seen.has(m)) {
+      seen.add(m); out.push(m);
+    }
+  };
+
+  // Strategy A
+  const s2 = splitAfterFirstSyllable(n2), t2 = n2.slice(s2);
+  if (t2.length >= 2) add(n1 + t2[0].toLowerCase() + t2.slice(1));
+  const s1 = splitAfterFirstSyllable(n1), t1 = n1.slice(s1);
+  if (t1.length >= 2) add(n2 + t1[0].toLowerCase() + t1.slice(1));
+
+  // Strategy B
+  const cp1 = consonantPrefix(n1);
+  if (cp1.length >= 2 && VOWELS.has(n2[0])) add(cp1 + n2);
+  const cp2 = consonantPrefix(n2);
+  if (cp2.length >= 2 && VOWELS.has(n1[0])) add(cp2 + n1);
+
+  // Strategy C
+  const fs2 = getFirstSyllable(n2);
+  if (fs2.length >= 2 && fs2 !== n2) add(n1 + fs2);
+  const fs1 = getFirstSyllable(n1);
+  if (fs1.length >= 2 && fs1 !== n1) add(n2 + fs1);
+
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════
+   TEXT UTILITIES
+═══════════════════════════════════════════════════════ */
+
+function toPascal(str) {
+  if (!str) return '';
+  return str
+    .replace(/[^a-zA-Z0-9\s'\-]/g, '').trim()
+    .split(/[\s'\-]+/).filter(Boolean)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join('');
+}
+
+function contentWords(text) {
+  const STOP = new Set([
+    'the','a','an','is','was','are','were','and','or','but','in','on','at','to','for',
+    'of','with','by','from','that','this','it','he','she','they','we','i','my','our',
+    'their','his','her','its','be','been','have','has','had','do','did','does','not',
+    'no','so','if','as','when','where','how','what','who','which','will','would','could',
+    'should','may','might','shall','get','got','just','more','then','than','very','too',
+    'also','about','after','before','during','into','over','under','up','down','out',
+    'off','back','through','between','around','because','since','while','until','though',
+    'although','however','yet','nor','either','neither','both','each','every','all',
+    'any','some','most','many','few','other','another','such','same','own','new','old',
+    'first','last','one','two','three','say','said','told','asked','like','love','met',
+    'made','went','came','saw','them','these','those','here','there','always','never',
+    'still','already','even','really','little','good','great','best','know','think',
+    'make','take','come','give','look','want','feel','well','can','your','you',
+    'into','onto','upon','amid','within','without','across','behind','beside','despite',
+    'except','whose','whom','whatever','wherever','whenever','whoever','something',
+    'someone','somewhere','anything','anyone','anywhere','nothing','nobody','everything',
+    'everyone','much','enough','less','high','right','left','full','half','whole','true',
+    'false','open','close','small','large','young','early','late','fast','slow','hard',
+    'easy','near','far','long',
+  ]);
+  return [...new Set(
+    (text.match(/[a-zA-Z]+/g) || [])
+      .filter(w => w.length > 3 && !STOP.has(w.toLowerCase()))
+      .map(toPascal).filter(Boolean)
+  )].slice(0, 8);
+}
+
+/* ═══════════════════════════════════════════════════════
+   CATEGORY GENERATORS
+═══════════════════════════════════════════════════════ */
+
+function genPuns(n1, n2, l1, l2) {
+  const tags = [];
+  const namePart = (n1 && n2) ? `${n1}And${n2}` : (n1 || n2 || '');
+
+  [l1, l2].filter(Boolean).forEach(ln => {
+    const lnLow = ln.toLowerCase();
+    if (WORD_PUNS[lnLow]) WORD_PUNS[lnLow](ln).forEach(t => tags.push(t));
+    Object.entries(WORD_PUNS).forEach(([word, fn]) => {
+      if (word !== lnLow && lnLow.includes(word)) tags.push(fn(ln)[0]);
+    });
+    tags.push(`#IThee${ln}`, `#For${ln}Ever`, `#Oh${ln}Yeah`, `#${ln}OfMyDreams`);
+  });
+
+  if (namePart && (l1 || l2)) tags.push(`#${namePart}${l1 || l2}WasAlwaysThePlan`);
+
+  if (n1 && n2 && n1[0].toLowerCase() === n2[0].toLowerCase()) {
+    const L = n1[0];
+    tags.push(`#Perfectly${L}aired`, `#Double${L}Trouble`, `#${L}IsFor${n1}And${n2}`);
+  }
+
+  return [...new Set(tags)].filter(Boolean);
+}
+
+function genCultural(n1, n2, l1, l2, cultures) {
+  if (!cultures.length) return [];
+  const tags = [];
+  const namePart = (n1 && n2) ? `${n1}And${n2}` : (n1 || n2 || '');
+  const lastName = l1 || l2;
+
+  cultures.forEach(key => {
+    const cult = CULTURE_DATA[key];
+    if (!cult) return;
+
+    cult.loveWords.slice(0, 2).forEach(w => {
+      const wc = toPascal(w);
+      if (namePart) { tags.push(`#${wc}${namePart}`, `#${namePart}${wc}`); }
+      if (lastName)   tags.push(`#${wc}${lastName}`);
+    });
+
+    const ww = toPascal(cult.weddingWords[0]);
+    if (namePart) tags.push(`#${namePart}${ww}`);
+    if (lastName)  tags.push(`#${ww}${lastName}`);
+
+    const cw = toPascal(cult.celebWords[0]);
+    if (namePart) tags.push(`#${cw}${namePart}`);
+
+    cult.phrases.slice(0, 3).forEach(p => {
+      tags.push(`#${p}`);
+      if (namePart) tags.push(`#${namePart}${p}`);
+    });
+  });
+
+  return [...new Set(tags)].filter(Boolean);
+}
+
+function genPhrase(n1, n2, l1, l2, yr, phrase) {
+  if (!phrase.trim()) return [];
+  const tags = [];
+  const pc       = toPascal(phrase);
+  const namePart = (n1 && n2) ? `${n1}And${n2}` : (n1 || n2 || '');
+  const lastName = l1 || l2;
+
+  tags.push(`#${pc}`);
+  if (namePart) { tags.push(`#${namePart}${pc}`, `#${pc}${namePart}`); }
+  if (lastName)   tags.push(`#${pc}${lastName}`);
+  if (yr)         tags.push(`#${pc}${yr}`);
+
+  contentWords(phrase).slice(0, 3).forEach(word => {
+    if (namePart) tags.push(`#${namePart}${word}`);
+    if (lastName) tags.push(`#${word}${lastName}`);
+    tags.push(`#${word}Forever`);
+  });
+
+  return [...new Set(tags)].filter(Boolean);
+}
+
+function genVibe(n1, n2, l1, l2, yr, vibes) {
+  if (!vibes.length) return [];
+  const tags = [];
+  vibes.forEach(key => {
+    const vibe = VIBE_DATA[key];
+    if (vibe) vibe.gen(n1, n2, l1, l2, yr).forEach(t => tags.push(t));
+  });
+  return [...new Set(tags)].filter(Boolean);
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAIN GENERATOR
+═══════════════════════════════════════════════════════ */
+
+function generateHashtags({ p1First, p1Last, p2First, p2Last, year, location, theme, story, cultures, phrase, vibes }) {
+  const n1  = toPascal(p1First),  n2  = toPascal(p2First);
+  const l1  = toPascal(p1Last),   l2  = toPascal(p2Last);
+  const loc = toPascal(location);
+  const yr  = year ? String(year) : '', yrS = yr ? yr.slice(-2) : '';
+  const both = n1 && n2;
+  const namePart = both ? `${n1}And${n2}` : (n1 || n2 || '');
+  const lastName = l1 || l2;
+
+  const categories = [];
+  const push = (icon, title, tags, subtitle = null) => {
+    const unique = [...new Set(tags)].filter(Boolean);
+    if (unique.length) categories.push({ icon, title, subtitle, tags: unique });
+  };
+
+  /* 1. Name Combinations */
+  {
+    const tags = [];
+    if (both) {
+      tags.push(`#${n1}And${n2}`, `#${n2}And${n1}`, `#${n1}${n2}`, `#${n1}Weds${n2}`, `#${n1}Loves${n2}`);
+      betterMashups(n1, n2).forEach(m => tags.push(`#${m}`));
+      const ini1 = n1[0] + (l1 ? l1[0] : ''), ini2 = n2[0] + (l2 ? l2[0] : '');
+      if (ini1 && ini2) { tags.push(`#${ini1}${ini2}Forever`); if (yr) tags.push(`#${ini1}${ini2}${yr}`); }
+    } else if (n1 || n2) {
+      const n = n1 || n2;
+      tags.push(`#${n}SaidYes`, `#${n}GotMarried`, `#${n}TiedTheKnot`);
+    }
+    push('💏', 'Name Combinations', tags,
+      both ? 'Celebrity-style mashups (Brangelina, Nickyanka, Kimye patterns) — pick your favourite!' : null);
+  }
+
+  /* 2. Punny & Playful */
+  push('😄', 'Punny & Playful', genPuns(n1, n2, l1, l2),
+    'Wordplay on your names — the wittier the better!');
+
+  /* 3. Your Vibe */
+  if (vibes && vibes.length) {
+    const vibeNames = vibes.map(k => VIBE_DATA[k]?.label).filter(Boolean).join(' + ');
+    push('🎨', 'Your Vibe', genVibe(n1, n2, l1, l2, yr, vibes),
+      `Tailored to: ${vibeNames}`);
+  }
+
+  /* 4. Multilingual Love */
+  if (cultures && cultures.length) {
+    const cultNames = cultures.map(k => CULTURE_DATA[k]?.label).filter(Boolean).join(' + ');
+    push('🌍', 'Multilingual Love', genCultural(n1, n2, l1, l2, cultures),
+      `Words of love woven in from: ${cultNames}`);
+  }
+
+  /* 5. Your Phrase */
+  if (phrase && phrase.trim()) {
+    push('✨', 'Your Phrase', genPhrase(n1, n2, l1, l2, yr, phrase),
+      `Inspired by: "${phrase}"`);
+  }
+
+  /* 6. Last Name Love */
+  if (l1 || l2) {
+    const tags = [];
+    const prime = l1 || l2;
+    tags.push(`#The${prime}s`, `#The${prime}Wedding`, `#${prime}Wedding`);
+    if (yr) tags.push(`#${prime}Wedding${yr}`);
+    if (both) tags.push(`#${n1}And${n2}${prime}`, `#Forever${prime}`, `#Always${prime}`);
+    if (l1 && l2 && l1 !== l2) tags.push(`#${l1}Meets${l2}`, `#${l1}${l2}`, `#${l2}${l1}`);
+    push('👑', 'Last Name Love', tags);
+  }
+
+  /* 7. Love & Romance */
+  {
+    const tags = [];
+    if (both) {
+      tags.push(
+        `#${n1}And${n2}Forever`, `#${n1}SaidYes`, `#${n1}${n2}TiedTheKnot`,
+        `#${n1}${n2}LoveStory`, `#${n1}${n2}Forever`, `#LoveIs${n1}And${n2}`, `#${n1}Found${n2}`,
+      );
+      if (lastName) tags.push(`#HappilyEverAfter${lastName}`, `#${lastName}LoveStory`, `#MrAndMrs${lastName}`);
+    } else if (n1 || n2) {
+      const n = n1 || n2;
+      tags.push(`#${n}SaidYes`, `#${n}LoveStory`, `#HappilyEverAfter${n}`);
+    }
+    push('💕', 'Love & Romance', tags);
+  }
+
+  /* 8. Location Love */
+  if (loc) {
+    const tags = [`#${loc}Wedding`, `#WeddingIn${loc}`, `#${loc}Nuptials`, `#${loc}Love`];
+    if (both) tags.push(`#${n1}And${n2}In${loc}`, `#${n1}${n2}${loc}`);
+    if (lastName) tags.push(`#${lastName}WeddingIn${loc}`);
+    push('📍', 'Location Love', tags);
+  }
+
+  /* 9. Date Stamped */
+  if (yr) {
+    const namePt = both ? `${n1}And${n2}` : (n1 || n2 || l1 || l2 || 'Wedding');
+    const tags = [`#${namePt}${yr}`];
+    if (yrS) tags.push(`#${namePt}'${yrS}`);
+    if (lastName) tags.push(`#${lastName}Wedding${yr}`, `#${lastName}s${yr}`);
+    tags.push(`#ClassOf${yr}`);
+    push('📅', 'Date Stamped', tags);
+  }
+
+  /* 10. Themed */
+  if (theme && theme.trim()) {
+    const words = theme.split(/[\s,;|]+/).map(toPascal).filter(t => t.length > 2);
+    const tags = [];
+    words.forEach(t => {
+      tags.push(`#${t}Wedding`);
+      if (both) tags.push(`#${n1}${n2}${t}`, `#${t}${n1}${n2}`);
+      tags.push(`#${t}Nuptials`);
+    });
+    push('🎭', 'Themed', tags);
+  }
+
+  /* 11. Your Story */
+  if (story && story.trim()) {
+    const words = contentWords(story);
+    const tags = [];
+    words.forEach(word => {
+      if (both) { tags.push(`#${n1}And${n2}${word}`, `#${word}${n1}${n2}`); }
+      else if (n1 || n2) { const n = n1 || n2; tags.push(`#${n}And${word}`, `#${word}${n}`); }
+      else tags.push(`#${word}Wedding`);
+    });
+    push('📖', 'Your Story', tags);
+  }
+
+  return categories;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FAVORITES / SHORTLIST
+═══════════════════════════════════════════════════════ */
+
+const favorites = new Set();
+
+function syncChipFavState(tag) {
+  const isFav = favorites.has(tag);
+  document.querySelectorAll(`[data-tag]`).forEach(wrap => {
+    if (wrap.dataset.tag !== tag) return;
+    const btn = wrap.querySelector('.chip-fav');
+    if (!btn) return;
+    btn.classList.toggle('active', isFav);
+    btn.innerHTML = isFav ? '♥' : '♡';
+    btn.title = isFav ? 'Remove from shortlist' : 'Add to shortlist';
+    btn.setAttribute('aria-label', isFav ? `Remove ${tag} from shortlist` : `Add ${tag} to shortlist`);
+  });
+}
+
+function updateShortlist() {
+  const section   = document.getElementById('shortlistSection');
+  const grid      = document.getElementById('shortlistGrid');
+  const countEl   = document.getElementById('favCount');
+
+  countEl.textContent = favorites.size;
+
+  if (favorites.size === 0) { section.style.display = 'none'; return; }
+
+  section.style.display = '';
+  grid.innerHTML = '';
+  [...favorites].forEach(tag => grid.appendChild(renderChip(tag)));
+}
+
+function toggleFavorite(tag) {
+  if (favorites.has(tag)) favorites.delete(tag);
+  else favorites.add(tag);
+  syncChipFavState(tag);
+  updateShortlist();
+}
+
+/* ═══════════════════════════════════════════════════════
+   UI RENDERING
+═══════════════════════════════════════════════════════ */
+
+let allTags = [];
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (_) {
+    const el = document.createElement('textarea');
+    el.value = text;
+    el.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(el); el.select(); document.execCommand('copy');
+    document.body.removeChild(el);
+  }
+}
+
+/**
+ * Renders a split-pill chip:
+ *   ♡ | #HashtagText ⎘
+ * Left half = favorite toggle
+ * Right half = copy on click
+ */
+function renderChip(tag) {
+  const wrap = document.createElement('div');
+  wrap.className = 'chip';
+  wrap.dataset.tag = tag;
+
+  // Heart button
+  const fav = document.createElement('button');
+  fav.className = 'chip-fav' + (favorites.has(tag) ? ' active' : '');
+  fav.type = 'button';
+  fav.innerHTML = favorites.has(tag) ? '♥' : '♡';
+  fav.title = favorites.has(tag) ? 'Remove from shortlist' : 'Add to shortlist';
+  fav.setAttribute('aria-label', favorites.has(tag) ? `Remove ${tag} from shortlist` : `Add ${tag} to shortlist`);
+  fav.addEventListener('click', () => toggleFavorite(tag));
+
+  // Copy button
+  const copy = document.createElement('button');
+  copy.className = 'chip-copy';
+  copy.type = 'button';
+  copy.innerHTML = `${tag} <span class="copy-icon">⎘</span>`;
+  copy.addEventListener('click', async () => {
+    await copyText(tag);
+    wrap.classList.add('copied');
+    copy.innerHTML = `${tag} <span class="copy-icon">✓</span>`;
+    showToast(`Copied ${tag}`);
+    setTimeout(() => {
+      wrap.classList.remove('copied');
+      copy.innerHTML = `${tag} <span class="copy-icon">⎘</span>`;
+    }, 2000);
+  });
+
+  wrap.appendChild(fav);
+  wrap.appendChild(copy);
+  return wrap;
+}
+
+function renderResults(categories) {
+  const container = document.getElementById('categoriesContainer');
+  const meta      = document.getElementById('resultsMeta');
+  container.innerHTML = '';
+  allTags = [];
+
+  categories.forEach(cat => {
+    allTags.push(...cat.tags);
+
+    const div = document.createElement('div');
+    div.className = 'category';
+
+    const title = document.createElement('div');
+    title.className = 'category-title';
+    title.innerHTML = `<span class="cat-icon">${cat.icon}</span>${cat.title}`;
+    div.appendChild(title);
+
+    if (cat.subtitle) {
+      const sub = document.createElement('div');
+      sub.className = 'cat-subtitle';
+      sub.textContent = cat.subtitle;
+      div.appendChild(sub);
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'hashtag-grid';
+    cat.tags.forEach(tag => grid.appendChild(renderChip(tag)));
+    div.appendChild(grid);
+
+    container.appendChild(div);
+  });
+
+  const count    = allTags.length;
+  const catCount = categories.length;
+  meta.textContent = `${count} hashtag${count !== 1 ? 's' : ''} across ${catCount} categor${catCount !== 1 ? 'ies' : 'y'} — ♡ to shortlist, click to copy.`;
+
+  document.getElementById('resultsCard').style.display = 'block';
+  document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ═══════════════════════════════════════════════════════
+   EVENT LISTENERS
+═══════════════════════════════════════════════════════ */
+
+// Culture chips
+document.getElementById('cultChips').addEventListener('click', e => {
+  const btn = e.target.closest('.toggle-btn');
+  if (btn) btn.classList.toggle('active');
+});
+
+// Vibe chips
+document.getElementById('vibeChips').addEventListener('click', e => {
+  const btn = e.target.closest('.toggle-btn');
+  if (btn) btn.classList.toggle('active');
+});
+
+function getSelected(containerId) {
+  return [...document.querySelectorAll(`#${containerId} .toggle-btn.active`)]
+    .map(b => b.dataset.cult || b.dataset.vibe);
+}
+
+// Shortlist — copy
+document.getElementById('copyFavsBtn').addEventListener('click', async () => {
+  await copyText([...favorites].join('\n'));
+  showToast(`Copied ${favorites.size} shortlisted hashtags!`);
+});
+
+// Shortlist — clear
+document.getElementById('clearFavsBtn').addEventListener('click', () => {
+  const tags = [...favorites];
+  favorites.clear();
+  tags.forEach(tag => syncChipFavState(tag));
+  updateShortlist();
+});
+
+// Form submit
+document.getElementById('hashtagForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const p1First = document.getElementById('p1First').value.trim();
+  const p2First = document.getElementById('p2First').value.trim();
+  const errMsg  = document.getElementById('errorMsg');
+
+  if (!p1First && !p2First) {
+    errMsg.style.display = 'block';
+    document.getElementById('p1First').focus();
+    return;
+  }
+  errMsg.style.display = 'none';
+
+  const categories = generateHashtags({
+    p1First,
+    p1Last:   document.getElementById('p1Last').value.trim(),
+    p2First,
+    p2Last:   document.getElementById('p2Last').value.trim(),
+    year:     document.getElementById('wYear').value.trim(),
+    location: document.getElementById('wLocation').value.trim(),
+    theme:    document.getElementById('wTheme').value.trim(),
+    story:    document.getElementById('wStory').value.trim(),
+    phrase:   document.getElementById('wPhrase').value.trim(),
+    cultures: getSelected('cultChips'),
+    vibes:    getSelected('vibeChips'),
+  });
+
+  renderResults(categories);
+  updateShortlist(); // re-render shortlist in case tags changed
+});
+
+// Copy all
+document.getElementById('copyAllBtn').addEventListener('click', async () => {
+  await copyText(allTags.join('\n'));
+  showToast(`Copied all ${allTags.length} hashtags!`);
+});
+</script>
+</body>
+</html>
